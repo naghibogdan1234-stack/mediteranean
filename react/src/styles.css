@@ -1,0 +1,944 @@
+/* ==========================================================================
+   Mediterraneo — stilurile temei
+   O singură familie (General Sans), trei culori (os, ciocolată, verde),
+   colțuri drepte, fără umbre și fără gradiente.
+   ========================================================================== */
+
+/* Fontul e găzduit în temă (fără cereri către servere externe, bine pentru GDPR).
+   Căile sunt scrise relativ la build/tailwind.css, fișierul compilat. */
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #e5e1d8;
+  --surface: #dad5ca;
+  --surface-2: #cfc9bc;
+  --ink: #2a1d17;
+  --muted: #65554b;
+  --accent: #456f3a;
+  --accent-strong: #365a2d;
+  --accent-ink: #ffffff;
+  --on-accent: #ffffff;
+  --paper: #ffffff;
+
+  --font: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --step-small: 14px;
+  --step-body: clamp(17px, 16px + 0.15vw, 18px);
+  --step-lead: clamp(20px, 18px + 0.4vw, 24px);
+  --step-head: clamp(28px, 20px + 1.4vw, 40px);
+  --step-display: clamp(48px, 20px + 6vw, 112px);
+
+  --m: clamp(20px, 2.2vw, 32px);
+  --gap: clamp(16px, 2vw, 32px);
+  --section: clamp(120px, 14vw, 220px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --t-press: 140ms;
+  --t-hover: 180ms;
+  --t-ui: 240ms;
+  --t-reveal: 800ms;
+
+  interpolate-size: allow-keywords;
+}
+
+/* Resetare minimă (în tema WordPress o face Tailwind). */
+*, *::before, *::after { box-sizing: border-box; }
+:where(h1, h2, h3, h4, p, figure, ul, ol, dl, dd) { margin: 0; }
+:where(ul[class], ol[class]) { padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* -------------------------------------------------------------------------
+   Bază
+   ---------------------------------------------------------------------- */
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-body);
+  line-height: 1.5;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { padding-inline: var(--m); }
+.soft { color: var(--muted); }
+.lead { font-size: var(--step-lead); line-height: 1.35; max-width: 34ch; }
+.skip { position: absolute; left: var(--m); top: -100px; z-index: 100; background: var(--ink); color: var(--bg); padding: 12px 16px; }
+.skip:focus { top: 12px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; } /* câmp ascuns anti-spam, nu o linie; taste-skill-ignore */
+
+.display-2 {
+  font-size: var(--step-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  margin: 0;
+  text-wrap: balance;
+}
+.heading {
+  font-size: var(--step-lead);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0;
+}
+.heading--space { margin-top: clamp(64px, 8vw, 120px); }
+
+/* Linkuri și butoane ---------------------------------------------------- */
+.link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+.link--strong { text-decoration-color: currentColor; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { text-decoration-color: currentColor; }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 var(--step-body)/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease;
+}
+.button:active { transform: scale(0.97); }
+.button--small { min-height: 44px; padding: 0 20px; font-size: var(--step-body); }
+.button--light { background: var(--paper); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: var(--accent-strong); }
+  .button--light:hover { background: var(--bg); }
+}
+
+/* -------------------------------------------------------------------------
+   Antet
+   ---------------------------------------------------------------------- */
+.site-head {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px var(--m);
+  background: var(--bg);
+}
+.site-head--over { position: absolute; inset: 0 0 auto 0; background: transparent; }
+.site-head__logo img { width: auto; height: clamp(30px, 2.6vw, 40px); }
+
+.site-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); }
+.site-nav ul { display: flex; gap: clamp(16px, 2vw, 32px); margin: 0; padding: 0; list-style: none; }
+.site-nav a.link { font-size: var(--step-body); font-weight: 500; text-decoration-color: transparent; }
+
+.menu-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 var(--step-body)/1 var(--font);
+  cursor: pointer;
+}
+.menu-toggle__close { display: none; }
+
+.book-float { display: none; }
+
+@media (max-width: 960px) {
+  .menu-toggle { display: block; }
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 32px;
+    padding: 96px var(--m) 40px;
+    background: var(--bg);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--t-ui) var(--ease-out), visibility 0s linear var(--t-ui);
+  }
+  .site-nav ul { flex-direction: column; gap: 8px; }
+  .site-nav a.link { font-size: clamp(2.25rem, 9vw, 3rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  .menu-open .site-nav { visibility: visible; opacity: 1; transition: opacity var(--t-ui) var(--ease-out); }
+  .menu-open .menu-toggle__open { display: none; }
+  .menu-open .menu-toggle__close { display: inline; }
+  .menu-open { overflow: hidden; }
+  .menu-open .site-head { position: fixed; inset: 0 0 auto 0; }
+
+  .book-float {
+    display: inline-flex;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 30;
+  }
+  .menu-open .book-float { display: none; }
+}
+
+/* Butonul plutitor dispare cât timp formularul de rezervare e pe ecran. */
+.book-float { transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) var(--ease-out), visibility 0s; }
+.booking-visible .book-float { opacity: 0; transform: translateY(16px); visibility: hidden; transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) var(--ease-out), visibility 0s linear var(--t-ui); }
+
+/* -------------------------------------------------------------------------
+   1. Prima secțiune: numele fixat, fotografiile trec prin el
+   ---------------------------------------------------------------------- */
+.hero {
+  --ground: #e5e1d8;
+  position: relative;
+  height: calc(var(--frames, 4) * 55svh + 45svh);
+  background: var(--ground);
+  transition: background-color 700ms var(--ease-soft);
+}
+.hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+.hero__title {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto 0;
+  top: clamp(84px, 9svh, 104px);
+  margin: 0;
+  text-align: center;
+  font-size: clamp(56px, 11.6vw, 230px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.hero__frames {
+  position: absolute;
+  z-index: 1;
+  top: clamp(132px, 15svh, 160px);
+  bottom: 0;
+  left: 50%;
+  width: min(40vw, calc((100svh - clamp(132px, 15svh, 160px)) * 2 / 3));
+  transform: translateX(-50%);
+}
+.hero__frame {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+  clip-path: inset(100% 0 0 0);
+}
+.hero__frame:first-child,
+.hero__frame.is-shown { clip-path: inset(0); }
+.hero__frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero__lede {
+  position: absolute;
+  z-index: 2;
+  left: var(--m);
+  bottom: 32px;
+  max-width: 27ch;
+  margin: 0;
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.hero__label {
+  position: absolute;
+  z-index: 2;
+  right: var(--m);
+  bottom: 100px;
+  margin: 0;
+  font-size: var(--step-small);
+  font-weight: 500;
+  color: var(--muted);
+  text-align: right;
+}
+.hero__action { position: absolute; z-index: 2; right: var(--m); bottom: 32px; }
+
+@media (max-width: 960px) {
+  .hero { height: calc(var(--frames, 4) * 50svh + 50svh); }
+  .hero__title { top: 84px; font-size: 11.8vw; letter-spacing: -0.05em; }
+  .hero__frames {
+    top: calc(84px + 6vw);
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    height: min(calc((100vw - 32px) * 1.5), calc(100svh - 260px));
+    transform: none;
+  }
+  .hero__lede { bottom: 88px; right: var(--m); max-width: 30ch; }
+  .hero__label { bottom: auto; top: calc(84px + 6vw + min(calc((100vw - 32px) * 1.5), calc(100svh - 260px)) + 10px); right: 16px; }
+  .hero__action { display: none; }
+}
+
+/* -------------------------------------------------------------------------
+   2. Despre: titlu care e legenda unei panorame
+   ---------------------------------------------------------------------- */
+.intro { padding-top: var(--section); }
+.intro__text { display: grid; gap: 28px; justify-items: start; }
+.intro .display-2 { font-size: clamp(48px, 6.5vw, 112px); line-height: 0.95; }
+.intro__captions { display: flex; gap: 48px; }
+.intro__captions p { width: 300px; margin: 0; font-size: var(--step-small); line-height: 1.5; }
+
+.intro .shutter-wrap { margin-top: 40px; }
+.panorama { margin: 0; overflow: hidden; }
+.panorama img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 62%; }
+.panorama__caption { margin: 0; padding-top: 12px; font-size: var(--step-small); color: var(--muted); }
+
+@media (max-width: 760px) {
+  .intro .display-2 { font-size: 12vw; }
+  .intro__captions { flex-direction: column; gap: 12px; }
+  .intro__captions p { width: auto; max-width: 40ch; }
+  .panorama img { aspect-ratio: 4 / 5; }
+}
+
+/* -------------------------------------------------------------------------
+   3. Camere: cuvânt uriaș și bare care se deschid
+   ---------------------------------------------------------------------- */
+.rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 120px);
+  align-items: start;
+  padding-top: var(--section);
+}
+.rooms__list { container-type: inline-size; }
+.giant-word {
+  margin: 0 0 20px;
+  font-size: 23.4cqw;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.78;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bar { margin-top: 6px; background: var(--surface); }
+.bar summary {
+  display: grid;
+  grid-template-columns: 1fr auto 20px;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  padding: 0 18px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color var(--t-hover) ease;
+}
+.bar summary::-webkit-details-marker { display: none; }
+.bar__name { font-weight: 600; }
+.bar__meta { color: var(--muted); font-size: var(--step-small); font-variant-numeric: tabular-nums; }
+.bar__plus { position: relative; width: 16px; height: 16px; }
+.bar__plus::before,
+.bar__plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.bar__plus::after { transform: rotate(90deg); }
+.bar[open] .bar__plus::after { transform: rotate(0deg); }
+@media (hover: hover) and (pointer: fine) {
+  .bar summary:hover { background: var(--surface-2); }
+}
+
+.bar::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+}
+.bar[open]::details-content { block-size: auto; }
+.bar:not([open]) .bar__panel { visibility: hidden; }
+
+.bar__panel { padding: 4px 18px 22px; }
+.bar__photo { display: none; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 18px; }
+.bar__summary { margin: 0 0 16px; max-width: 46ch; }
+.bar__links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 22px 0 0; }
+
+.specs { display: grid; gap: 12px; margin: 0; }
+.specs div { display: flex; justify-content: space-between; gap: 24px; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+.rooms__preview {
+  position: sticky;
+  top: 12svh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+  max-width: 760px;
+}
+.rooms__preview img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: opacity 260ms var(--ease-out), transform 900ms var(--ease-soft);
+}
+.rooms__preview img.is-swapping { opacity: 0; transform: scale(1.03); }
+
+@media (max-width: 900px) {
+  .rooms { grid-template-columns: 1fr; }
+  .rooms__preview { display: none; }
+  .bar__photo { display: block; }
+  .giant-word { font-size: 23.4cqw; }
+}
+
+/* -------------------------------------------------------------------------
+   4. Tarife și formularul de rezervare (câmp verde)
+   ---------------------------------------------------------------------- */
+.pricing {
+  margin-top: var(--section);
+  padding-block: clamp(96px, 11vw, 180px);
+  min-height: 80svh;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.pricing__line {
+  margin: 0;
+  font-size: clamp(40px, 7.4vw, 132px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+.pricing__line br { display: none; }
+.price-block {
+  display: inline-block;
+  padding: 0 0.15em;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 0.98;
+}
+
+.booking {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: clamp(56px, 6vw, 96px);
+  align-items: start;
+}
+.booking__intro { grid-column: 1 / span 5; }
+.booking__intro p { margin: 0 0 16px; max-width: 40ch; }
+.booking__intro .lead { max-width: 30ch; }
+.booking__form { grid-column: 7 / span 6; }
+
+.booking__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+  margin: 0;
+}
+.field { display: grid; gap: 6px; }
+.field--wide { grid-column: 1 / -1; }
+.field label { font-size: var(--step-small); font-weight: 500; }
+.optional { font-weight: 400; opacity: 0.8; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--step-body)/1.3 var(--font);
+  transition: border-color var(--t-hover) ease;
+}
+.field textarea { min-height: 96px; resize: vertical; }
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.field input:user-invalid { border-color: #b3261e; }
+
+.tally {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 6px;
+}
+.tally__nights { font-size: var(--step-body); }
+.tally__total {
+  font-size: var(--step-head);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tally.is-bumped .tally__total { animation: bump 420ms var(--ease-out); }
+@keyframes bump { from { opacity: 0.35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.notice { margin: 16px 0; padding: 14px 16px; font-weight: 500; }
+.notice--ok { background: var(--paper); color: var(--accent-strong); }
+.notice--err { background: #f6dcd7; color: #8a1f12; }
+
+@media (max-width: 900px) {
+  .pricing__line { font-size: 12vw; }
+  .pricing__line br { display: inline; }
+  .booking__intro,
+  .booking__form { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .booking__form { grid-template-columns: 1fr; }
+}
+
+/* -------------------------------------------------------------------------
+   5. Servicii: coloane de nume
+   ---------------------------------------------------------------------- */
+.services { padding-block: var(--section); }
+.services__cols {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 40px var(--gap);
+  margin-top: 96px;
+}
+.services__col { grid-column: span 3; }
+.services__col h3 { margin: 0 0 1.25em; font-size: var(--step-body); font-weight: 600; }
+.services__col ul { margin: 0; padding: 0; list-style: none; }
+.services__col li {
+  font-size: var(--step-body);
+  line-height: 1.25;
+  padding: 3px 0;
+  color: var(--muted);
+  cursor: default;
+  transition: color var(--t-hover) ease;
+}
+.services__col li[data-desc]:hover,
+.services__col li[data-desc]:focus-visible,
+.services__col li.is-current { color: var(--ink); }
+.services__sum { display: none; margin: 16px 0 0; max-width: 40ch; color: var(--muted); }
+.services__desc {
+  grid-column: 10 / span 3;
+  grid-row: 1;
+  margin: calc(2.5em + 3px) 0 0;
+  font-size: var(--step-body);
+  line-height: 1.35;
+  min-height: 4.2em;
+}
+.services__desc.is-swapping { opacity: 0; }
+.services__desc { transition: opacity 160ms ease; }
+.services__cols--room { margin-top: 40px; }
+.services__cols--room .services__col { grid-column: span 4; }
+.services__cols--room li { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .services__cols { grid-template-columns: 1fr; margin-top: 48px; }
+  .services__col,
+  .services__cols--room .services__col { grid-column: 1 / -1; }
+  .services__col li { line-height: 1.4; }
+  .services__sum { display: block; }
+  .services__desc { display: none; }
+}
+
+/* -------------------------------------------------------------------------
+   6. Galerie: rame mici, mult spațiu
+   ---------------------------------------------------------------------- */
+.gallery {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-block: 64px;
+}
+.gallery__title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 -12px;
+  font-size: var(--step-lead);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.gallery__title .soft { font-weight: 500; }
+.gallery__row {
+  display: flex;
+  gap: 5vw;
+  margin: 0;
+  padding: 0 var(--m) 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--m);
+  scrollbar-width: none;
+  cursor: grab;
+}
+.gallery__row::-webkit-scrollbar { display: none; }
+.gallery__row.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.gallery__item { flex: 0 0 auto; scroll-snap-align: start; }
+.gallery__frame {
+  display: block;
+  width: clamp(150px, 13vw, 240px);
+  height: clamp(225px, 30svh, 360px);
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  cursor: zoom-in;
+}
+.gallery__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms var(--ease-out);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gallery__frame:hover img { transform: scale(1.1); }
+  .gallery__frame { overflow: visible; }
+}
+.gallery__hint { margin: 24px 0 0; font-size: var(--step-small); }
+.gallery--room { min-height: 0; padding-block: var(--section) 0; }
+
+.lightbox {
+  width: min(92vw, 1400px);
+  max-width: none;
+  max-height: 92svh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  overflow: visible;
+}
+.lightbox::backdrop { background: rgba(26, 18, 14, 0.9); }
+.lightbox figure { margin: 0; }
+.lightbox img { width: 100%; max-height: 80svh; object-fit: contain; }
+.lightbox figcaption { padding-top: 12px; font-size: var(--step-small); }
+.lightbox__close { position: absolute; top: -56px; right: 0; }
+.lightbox[open] { animation: lightbox-in 260ms var(--ease-out); }
+@keyframes lightbox-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .gallery { min-height: 80svh; }
+  .gallery__frame { width: 34vw; height: 51vw; }
+  .gallery__title { margin-bottom: 20px; }
+}
+
+/* -------------------------------------------------------------------------
+   7. Întrebări: întrebări mari, răspunsuri alături
+   ---------------------------------------------------------------------- */
+.faq { padding-block: var(--section); }
+.faq__row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: baseline;
+}
+.faq__row + .faq__row { margin-top: clamp(56px, 6vw, 84px); }
+.faq__q {
+  grid-column: 1 / span 6;
+  margin: 0;
+  font-size: var(--step-head);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.faq__a { grid-column: 8 / span 5; margin: 0; max-width: 40ch; line-height: 1.55; }
+
+@media (max-width: 760px) {
+  .faq__row { display: block; }
+  .faq__q { font-size: 24px; }
+  .faq__a { margin-top: 12px; }
+}
+
+/* -------------------------------------------------------------------------
+   8. Contact: adresa ca literă mare
+   ---------------------------------------------------------------------- */
+.contact { background: var(--surface); }
+.contact__inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: 100svh;
+  padding-block: 56px 40px;
+}
+.contact__intro {
+  margin: 0;
+  max-width: 30ch;
+  font-size: var(--step-lead);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.contact__address {
+  grid-row: 3;
+  display: block;
+  margin-bottom: 12svh;
+  font-size: clamp(40px, 7.1vw, 140px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-decoration: none;
+  transition: color var(--t-hover) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact__address:hover { color: var(--accent); }
+}
+.contact__foot {
+  grid-row: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  font-size: var(--step-small);
+}
+.contact__foot p { margin: 0; }
+.contact__links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: flex-end; }
+
+@media (max-width: 760px) {
+  .contact__inner { min-height: 86svh; }
+  .contact__address { font-size: 11.5vw; margin-bottom: 8svh; }
+  .contact__foot { flex-direction: column; align-items: flex-start; }
+  .contact__links { flex-direction: column; gap: 12px; }
+}
+
+/* -------------------------------------------------------------------------
+   Subsol: coloane sus, numele dedesubt
+   ---------------------------------------------------------------------- */
+.site-foot {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: 100svh;
+  padding-top: 40px;
+  background: var(--ink);
+  color: #b9aca2;
+  font-size: var(--step-small);
+}
+.site-foot .ink { color: var(--bg); font-weight: 500; margin: 0 0 8px; }
+.site-foot a { color: var(--bg); }
+.site-foot__cols {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px var(--gap);
+}
+.site-foot__cols > div { grid-column: span 3; }
+.site-foot__cols p { margin: 0 0 8px; }
+.site-foot__cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.site-foot__word { grid-row: 3; margin: 0; padding: 0 var(--m); }
+.site-foot__word svg { display: block; width: 100%; height: auto; overflow: visible; }
+.site-foot__word text { fill: var(--bg); font-family: var(--font); font-weight: 700; font-size: 152px; letter-spacing: -6px; }
+.site-foot__legal {
+  grid-row: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px;
+  font-size: var(--step-small);
+}
+.site-foot__legal p { margin: 0; }
+
+@media (max-width: 760px) {
+  .site-foot__cols > div { grid-column: span 6; }
+  .site-foot__cols { row-gap: 32px; }
+  .site-foot__legal { flex-direction: column; }
+}
+
+/* Cortina: ultima secțiune se ridică de pe subsol (doar pe ecrane mari) */
+@media (min-width: 961px) and (min-height: 700px) {
+  main { position: relative; z-index: 1; background: var(--bg); }
+  .site-foot { position: sticky; bottom: 0; z-index: 0; max-height: 100svh; }
+}
+
+/* -------------------------------------------------------------------------
+   Pagina camerei
+   ---------------------------------------------------------------------- */
+.room-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: end;
+  padding-top: clamp(32px, 5vw, 80px);
+}
+.room-head__text { grid-column: 1 / span 6; display: grid; gap: 28px; align-content: end; }
+.room-head__text p { margin: 0; }
+.room-head__photo { grid-column: 7 / span 6; }
+.room-head__photo figure { margin: 0; overflow: hidden; background: var(--surface); }
+.room-head__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); }
+.facts li { display: flex; align-items: baseline; gap: 8px; }
+.facts strong {
+  color: var(--ink);
+  font-size: var(--step-head);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+  padding-top: var(--section);
+}
+.room-body__main { grid-column: 1 / span 7; }
+.prose { max-width: 62ch; margin-top: 24px; }
+.prose p { margin: 0 0 1em; }
+.prose a { text-decoration: underline; text-underline-offset: 0.2em; }
+.specs--room { margin-top: 48px; max-width: 620px; padding: 24px; background: var(--surface); }
+
+.room-book {
+  grid-column: 9 / span 4;
+  position: sticky;
+  top: 24px;
+  padding: 28px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.room-book__title { margin: 0; font-size: var(--step-lead); font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+.room-book__price { margin: 8px 0 20px; }
+.room-book__price span { font-size: var(--step-lead); font-weight: 700; }
+.booking__form--aside { grid-template-columns: 1fr 1fr; }
+
+.room-book__note { margin: 0; font-size: var(--step-small); }
+.room-book__direct { display: flex; gap: 24px; margin: 20px 0 0; }
+
+.others { padding-block: var(--section); }
+.others__list { margin: 40px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.others__item {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 12px;
+  background: var(--surface);
+  text-decoration: none;
+  transition: background-color var(--t-hover) ease;
+}
+.others__item img { width: 180px; aspect-ratio: 3 / 2; object-fit: cover; }
+.others__name { font-size: var(--step-lead); font-weight: 600; letter-spacing: -0.01em; }
+.others__meta { color: var(--muted); padding-right: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .others__item:hover { background: var(--surface-2); }
+}
+
+@media (max-width: 960px) {
+  .room-head__text,
+  .room-head__photo,
+  .room-body__main,
+  .room-book { grid-column: 1 / -1; }
+  .room-head__photo { order: -1; }
+  .room-book { position: static; margin-top: 64px; }
+  .others__item { grid-template-columns: 112px 1fr; }
+  .others__item img { width: 112px; }
+  .others__meta { grid-column: 2; padding: 0; font-size: var(--step-small); }
+}
+
+/* Pagini simple ------------------------------------------------------------ */
+.page { padding-block: clamp(48px, 8vw, 120px) var(--section); }
+.page__article + .page__article { margin-top: 96px; }
+.page .prose { max-width: 70ch; }
+
+/* -------------------------------------------------------------------------
+   Mișcare — doar dacă vizitatorul nu a cerut mișcare redusă.
+   Conținutul rămâne vizibil fără JavaScript (clasa .js).
+   ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-rise] {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise var(--t-reveal) var(--ease-out) forwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 250ms);
+  }
+
+  .js .hero__title span {
+    display: inline-block;
+    transform: translateY(40%);
+    opacity: 0;
+    animation: rise 1100ms var(--ease-out) 80ms forwards;
+  }
+
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+
+  /* Fotografie care se deschide de jos în sus. Observăm învelișul, nu poza tăiată. */
+  .js .shutter-wrap[data-reveal] { opacity: 1; transform: none; }
+  .js .shutter-wrap .shutter { clip-path: inset(0 0 100% 0); transition: clip-path 1100ms var(--ease-in-out); }
+  .js .shutter-wrap .shutter img { transform: scale(1.12); transition: transform 1500ms var(--ease-soft); }
+  .js .shutter-wrap.is-in .shutter { clip-path: inset(0); }
+  .js .shutter-wrap.is-in .shutter img { transform: none; }
+
+  .hero__frame { transition: clip-path 900ms var(--ease-in-out); }
+  .hero__frame img { transform: scale(1.08); transition: transform 1600ms var(--ease-soft); }
+  .hero__frame:first-child img,
+  .hero__frame.is-shown img { transform: none; }
+  .hero__label { transition: opacity 200ms ease; }
+  .hero__label.is-swapping { opacity: 0; }
+
+  @supports (animation-timeline: view()) {
+    .panorama .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    @keyframes drift { from { transform: scale(1.08) translateY(-3%); } to { transform: scale(1.08) translateY(3%); } }
+  }
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__frame { transition: clip-path 1ms; }
+  .hero, .rooms__preview img { transition: none; }
+}

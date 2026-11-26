@@ -1,0 +1,16 @@
+/*
+Theme Name: Mediterraneo
+Description: Tema site-ului de prezentare pentru Club de Vacanță Mediterraneo, Neptun-Olimp.
+Author: Petrut Darius
+Version: 2.0.0
+Text Domain: mediterraneo
+*/
+
+/*
+ * Build: npm run build  (sau npm run dev în timp ce lucrezi)
+ * Rezultatul ajunge în build/tailwind.css, fișierul încărcat de temă.
+ * Toate stilurile temei sunt în assets/css/mediterraneo.css.
+ */
+@import "tailwindcss";
+@import "./assets/css/mediterraneo.css";
+@source "./**/*.php";
